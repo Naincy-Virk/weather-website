@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather app</title>
+    <link href="style.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+    <video autoplay muted loop playsinline class="bg-video">
+        <source src="videos/bgvideo.mp4" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="images/logo.png" alt="Weather Now logo">
+            </div>
+            <div class="units">
+                <select>
+                    <option value="units">Units</option>
+                    <option value="imperial">Imperial – °F, mph, in</option>
+                    <option value="metric">Metric – °C, km/h, mm</option>
+                </select>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="hero-section">
+            <div class="hero-title">
+                <h2>How’s the sky looking today?</h2>
+                <div class="hero-btns">
+                    <input type="search" id= "city-finder" placeholder="Search for a place">
+                    <button id="search-btn">Search</button>
+                </div>
+                <div id="suggestions"></div>
+            </div>
+        </section>
+        <section class="weather-info">
+            <div class="info">
+                <div class="info-left">
+                    <div class="location">
+                        <h4>Kichha</h4>
+                        <h5>Thursday,Dec3</h5>
+                        <p><i class="fa-solid fa-sun" id="current-icon"></i>67<sub>°F</sub></p>
+                    </div>
+                    <div class="descriptions">
+                        <div class="description">
+                            <h3>Feels like</h3>
+                            <p>67°F</p>
+                             <i class="fa-solid fa-thermometer"></i>
+                        </div>
+                        <div class="description">
+                            <h3>Humidity</h3>
+                            <p>61%</p>
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <div class="description">
+                            <h3>Wind</h3>
+                            <p>3mph</p>
+                            <i class="fa-solid fa-wind"></i>
+                        </div>
+                        <div class="description">
+                            <h3>Precipitation</h3>
+                            <p>0in</p>
+                            <i class="fa-solid fa-umbrella"></i>
+                        </div>
+                    </div>
+                    <div class="forecast">
+                        <h3>Daily Forecast</h3>
+                        <div class="daywise-forecast">
+                           <div class="days">
+                            <p>sun</p>
+                            <i class="fa-solid fa-sun"></i>
+                            <h5>59°</h5>
+                            </div>
+                        <div class="days">
+                            <p>mon</p>
+                            <i class="fa-solid fa-sun"></i>
+                            <h5>60°</h5>
+                        </div>
+                        <div class="days">
+                            <p>tue</p>
+                            <i class="fa-solid fa-sun"></i>
+                            <h5>59°</h5>
+                        </div>
+                        <div class="days">
+                            <p>wed</p>
+                            <i class="fa-solid fa-sun"></i>
+                            <h5>58°</h5>
+                        </div>
+                        <div class="days">
+                            <p>thu</p>
+                            <i class="fa-solid fa-sun"></i>
+                            <h5>59°</h5>
+                        </div>
+                        <div class="days">
+                            <p>fri</p>
+                            <i class="fa-solid fa-sun"></i>
+                            <h5>61°</h5>
+                        </div>
+                        <div class="days">
+                            <p>sat</p>
+                            <i class="fa-solid fa-sun"></i>
+                            <h5>57°</h5>
+                        </div>
+                     </div>
+                        
+                    </div>
+                </div>
+                <div class="info-right">
+                    <div class="date">
+                        <h4>Hourly forecast</h4>
+                        <select>
+                            <option value="today">Today-Thursday,Dec 3</option>
+                            <option value="friday">Friday,Dec 4</option>
+                            <option value="saturday">Saturday,Dec 5</option>
+                            <option value="sunday">Sunday,Dec 6</option>
+                            <option value="monday">Monday,Dec 7</option>
+                            <option value="tuesday">Tuesday,Dec 8</option>
+                            <option value="wednesday">Wednesday,Dec 9</option>
+                        </select>
+                    </div>
+                  <div class="times">
+                    <div class="time">
+                        <div class="time-weather">
+                           <p>12 AM</p>
+                           <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <div class="time-temp">
+                            <h5>59°</h5>
+                        </div>
+                        
+                    </div>
+                    <div class="time">
+                        <div class="time-weather">
+                           <p>1 AM</p>
+                           <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <div class="time-temp">
+                           <h5>59°</h5>
+                        </div>
+                        
+                    </div>
+                    <div class="time">
+                        <div class="time-weather">
+                           <p>2 AM</p>
+                           <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <div class="time-temp">
+                           <h5>59°</h5>
+                        </div>
+                    </div>
+                    <div class="time">
+                        <div class="time-weather">
+                           <p>3 AM</p>
+                           <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <div class="time-temp">
+                           <h5>58°</h5>
+                        </div>
+                    </div>
+                    <div class="time">
+                        <div class="time-weather">
+                           <p>4 AM</p>
+                           <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <div class="time-temp">
+                           <h5>58°</h5>
+                        </div>
+                    </div>
+                    <div class="time">
+                        <div class="time-weather">
+                           <p>5 AM</p>
+                           <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <div class="time-temp">
+                           <h5>58°</h5>
+                        </div>
+                    </div>
+                    <div class="time">
+                        <div class="time-weather">
+                           <p>6 AM</p>
+                           <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <div class="time-temp">
+                           <h5>58°</h5>
+                        </div>
+                    </div>
+                    <div class="time">
+                        <div class="time-weather">
+                           <p>7 AM</p>
+                           <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <div class="time-temp">
+                           <h5>60°</h5>
+                        </div>
+                    </div>
+                    <div class="time">
+                        <div class="time-weather">
+                           <p>8 AM</p>
+                           <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <div class="time-temp">
+                           <h5>61°</h5>
+                        </div>
+                    </div>
+                    <div class="time">
+                        <div class="time-weather">
+                           <p>9 AM</p>
+                           <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <div class="time-temp">
+                           <h5>62°</h5>
+                        </div>
+                    </div>
+                    <div class="time">
+                        <div class="time-weather">
+                           <p>10 AM</p>
+                           <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <div class="time-temp">
+                           <h5>64°</h5>
+                        </div>
+                    </div>
+                    <div class="time">
+                        <div class="time-weather">
+                           <p>11 AM</p>
+                           <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <div class="time-temp">
+                           <h5>65°</h5>
+                        </div>
+                    </div>
+                  </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Powered by <span>Open-Meteo</span> Coded by Svetlin Garabedyan</p>
+    </footer>
+    <script src="app.js"></script>
+</body>
+</html>
